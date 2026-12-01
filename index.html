@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경성대학교 중앙도서관 가이드 | KSU Library</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --navy-dark: #0B1F3A;     /* 메인 딥 네이비 */
+      --navy-mid: #16335B;
+      --gold: #D97706;          /* 도서관 지적 포인트 앰버 골드 */
+      --gold-soft: #FEF3C7;
+      --teal: #0F766E;          /* 보조 차분한 틸 그린 */
+      --teal-soft: #CCFBF1;
+      --bg-paper: #F5F4F0;      /* 따뜻한 종이 질감의 미색 배경 */
+      --surface: #FFFFFF;
+      --text-main: #18181B;
+      --text-sub: #52525B;
+      --text-muted: #71717A;
+      --border: #E4E4E7;
+      --shadow-card: 0 4px 20px -2px rgba(11, 31, 58, 0.06);
+      --shadow-hover: 0 12px 28px -4px rgba(11, 31, 58, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 네비게이션 (딥 네이비 통일감) */
+    header {
+      background-color: var(--navy-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      background: var(--gold);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.6rem;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #FBBF24;
+    }
+
+    /* 히어로 섹션 (미세 그리드 패턴 + 좌우 밸런스 레이아웃) */
+    .hero {
+      background-color: var(--navy-dark);
+      background-image: 
+        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.16) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: #FFFFFF;
+      padding: 4rem 1.5rem;
+    }
+
+    .hero-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      color: #E2E8F0;
+      margin-bottom: 1.3rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #FBBF24;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: #CBD5E1;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-gold:hover {
+      background-color: #B45309;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    /* 히어로 우측 미니 층별 요약 카드 (시각적 밀도 보완) */
+    .hero-summary-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .summary-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #FBBF24;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #F1F5F9;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .floor-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .floor-chip.main {
+      background: var(--gold);
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-desc {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    /* 1. 층별 안내 탭 & 카드 */
+    .floor-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.3rem;
+      flex-wrap: wrap;
+    }
+
+    .floor-tab {
+      padding: 0.7rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .floor-tab:hover {
+      border-color: var(--navy-dark);
+      color: var(--navy-dark);
+    }
+
+    .floor-tab.active {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-color: var(--navy-dark);
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.2);
+    }
+
+    .floor-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-dark);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .floor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .floor-header h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .floor-badge {
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .facility-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .facility-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .facility-card:hover {
+      background: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: var(--shadow-card);
+    }
+
+    .facility-card h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .room-tag {
+      font-size: 0.75rem;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .facility-card p, .facility-card ul {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .facility-card ul {
+      padding-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    .facility-card li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* 2. 목적별 공간 추천 필터 */
+    .filter-btns {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: #FFFFFF;
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+    }
+
+    .recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rec-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--navy-dark);
+      transition: background 0.2s;
+    }
+
+    .rec-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .rec-card:hover::before {
+      background: var(--gold);
+    }
+
+    .rec-floor {
+      display: inline-block;
+      background: var(--navy-dark);
+      color: #FBBF24;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 5px;
+      margin-bottom: 0.7rem;
+    }
+
+    .rec-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .rec-card p {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* 3. FAQ 아코디언 */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 1.15rem 1.4rem;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .faq-q:hover {
+      background: #FAFAFA;
+    }
+
+    .faq-icon {
+      color: var(--gold);
+      font-size: 0.82rem;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 1rem 1.4rem 1.3rem;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      border-top: 1px solid var(--border);
+      background: #FAF9F6;
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* 푸터 (딥 네이비 마감) */
+    footer {
+      background: var(--navy-dark);
+      color: #94A3B8;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.86rem;
+    }
+
+    footer strong {
+      color: #FFFFFF;
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 네비게이션 -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-badge">KSU</span>
+        경성대 중앙도서관 가이드
+      </div>
+      <nav>
+        <a href="#floors">층별 안내</a>
+        <a href="#recommend">목적별 추천</a>
+        <a href="#faq">이용 FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 인트로 배너 (좌우 밸런스 구성) -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>주 출입구 6층 · 대출반납데스크 & U-Square</span>
+        </div>
+        <h1>경성대 중앙도서관,<br><span>6층부터 10층까지</span> 한눈에</h1>
+        <p>복합문화공간 U-Square부터 주제별 자료실, 자유열람실까지<br>지금 내 목적에 딱 맞는 도서관 공간을 10초 만에 찾아보세요.</p>
+        <div class="hero-btns">
+          <a href="#floors" class="btn btn-gold">층별 구조 살펴보기</a>
+          <a href="#recommend" class="btn btn-ghost">목적별 공간 추천</a>
+        </div>
+      </div>
+
+      <!-- 우측 한눈에 보는 층별 요약 카드 -->
+      <div class="hero-summary-card">
+        <div class="summary-title">
+          <span>FLOOR OVERVIEW</span>
+          <span>6F — 10F</span>
+        </div>
+        <ul class="summary-list">
+          <li><span class="floor-chip">10F</span> <span>자유열람실 · 휴게실 · 사물함</span></li>
+          <li><span class="floor-chip">9F</span> <span>총류 · 자연과학 · 기술과학 · 예술</span></li>
+          <li><span class="floor-chip">8F</span> <span>언어 · 문학 · 역사 · 그룹스터디룸</span></li>
+          <li><span class="floor-chip">7F</span> <span>사회과학 자료실</span></li>
+          <li><span class="floor-chip main">6F</span> <span>주 출입구 · 대출반납 · U-Square</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. 층별 안내 섹션 (6층 ~ 10층) -->
+    <section id="floors">
+      <div class="section-header">
+        <span class="section-kicker">FLOOR DIRECTORY</span>
+        <h2 class="section-title">층별 상세 안내 (6F ~ 10F)</h2>
+        <p class="section-desc">층수 버튼을 클릭해 각 층의 자료실과 세부 시설 위치를 확인하세요.</p>
+      </div>
+
+      <div class="floor-tabs" id="floorTabs">
+        <button class="floor-tab active" data-floor="6">6F · 주 출입구</button>
+        <button class="floor-tab" data-floor="7">7F · 사회과학</button>
+        <button class="floor-tab" data-floor="8">8F · 언어·문학·역사</button>
+        <button class="floor-tab" data-floor="9">9F · 자연·기술·예술</button>
+        <button class="floor-tab" data-floor="10">10F · 자유열람실</button>
+      </div>
+
+      <div class="floor-panel" id="floorPanel"></div>
+    </section>
+
+    <!-- 2. 목적별 공간 추천 필터 -->
+    <section id="recommend">
+      <div class="section-header">
+        <span class="section-kicker">SPACE FINDER</span>
+        <h2 class="section-title">목적별 공간 추천</h2>
+        <p class="section-desc">오늘 도서관에 방문한 목적을 선택하면 가장 알맞은 공간을 추천해 드립니다.</p>
+      </div>
+
+      <div class="filter-btns" id="filterBtns">
+        <button class="filter-btn active" data-tag="all">전체 보기</button>
+        <button class="filter-btn" data-tag="focus">혼자 집중 공부</button>
+        <button class="filter-btn" data-tag="team">팀플·토론·세미나</button>
+        <button class="filter-btn" data-tag="pc">노트북·PC·미디어</button>
+        <button class="filter-btn" data-tag="rest">휴식·문화·유학생</button>
+      </div>
+
+      <div class="recommend-grid" id="recommendGrid"></div>
+    </section>
+
+    <!-- 3. 신입생 및 재학생 FAQ -->
+    <section id="faq">
+      <div class="section-header">
+        <span class="section-kicker">QUICK GUIDE</span>
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <p class="section-desc">처음 방문하는 학우들이 가장 궁금해하는 핵심 이용 안내입니다.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">Q. 중앙도서관 출입구와 책 빌리는 곳은 몇 층인가요? <span class="faq-icon">▼</span></button>
+          <div class="faq-a">주 출입구는 <strong>6층</strong>에 위치해 있습니다. 도서 대출 및 반납은 6층 <strong>대출반납데스크</strong>에서, DVD/Blu-ray 등 비도서 자료 대출 및 좌석 배정은 6층 <strong>U-Square 데스크(601호)</strong>에서 이용하실 수 있습니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Q. 전공 서적이나 교양 도서는 몇 층으로 가야 하나요? <span class="faq-icon">▼</span></button>
+          <div class="faq-a">주제별로 자료실 층수가 나뉘어 있습니다.<br>
+          • <strong>7층 자료실:</strong> 사회과학<br>
+          • <strong>8층 자료실:</strong> 언어, 문학, 역사 (브라우징룸, 특수자료실 포함)<br>
+          • <strong>9층 자료실:</strong> 총류, 자연과학, 기술과학, 예술 (개인문고 포함)</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Q. 컴퓨터 작업이나 영화(DVD) 감상은 어디서 하나요? <span class="faq-icon">▼</span></button>
+          <div class="faq-a">6층 <strong>U-Square 내 Media Space</strong>를 이용하시면 됩니다. 일반 문서작성 및 정보검색용 PC(1~37번), 국립중앙도서관·국회도서관 원문 열람 전용 PC(21~23번), DVD 및 Blu-ray 감상 좌석(DV 1~22번)이 마련되어 있습니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Q. 조별 과제(팀플)나 소규모 스터디를 할 수 있는 공간이 있나요? <span class="faq-icon">▼</span></button>
+          <div class="faq-a">6층 U-Square 내 <strong>Carral & Group Study(3인~8인 그룹스터디룸)</strong>와 <strong>Education & Seminar(10인~24인 소규모 세미나실)</strong>, 그리고 <strong>8층 자료실 내 그룹스터디룸</strong>을 이용하실 수 있습니다.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>경성대학교 중앙도서관 이용 가이드 (KSU Library Guide)</strong>
+    <span>대학생들의 편리한 도서관 이용을 위해 AI 바이브 코딩으로 제작된 웹 프로토타입입니다.</span>
+  </footer>
+
+  <script>
+    const floorData = {
+      6: {
+        title: "6F · 주 출입구 & 복합문화공간 (U-Square)",
+        badge: "대출반납 · PC/미디어 · 스터디룸 · 행정실",
+        facilities: [
+          {
+            name: "대출반납데스크",
+            room: "주 출입구",
+            desc: "도서 자료의 대출 및 반납 서비스를 제공합니다."
+          },
+          {
+            name: "U-Square 데스크",
+            room: "601호",
+            desc: "비도서자료 대출·반납 및 U-Square 내 좌석·공간 배정을 안내합니다."
+          },
+          {
+            name: "U-Square · Media Space",
+            room: "PC / 미디어",
+            list: [
+              "정보검색 및 문서작성용 컴퓨터 (PC 1~37)",
+              "국립중앙도서관 / 국회도서관 원문 열람 (PC 21~23)",
+              "DVD, Blu-ray 미디어 자료 열람 (DV 1~22)"
+            ]
+          },
+          {
+            name: "U-Square · Carral & Group Study",
+            room: "1인 / 3~8인",
+            desc: "집중 학습을 위한 1인 학습공간(Carral)과 팀 프로젝트를 위한 그룹 스터디룸(3인~8인)으로 구성되어 있습니다."
+          },
+          {
+            name: "U-Square · Education & Seminar",
+            room: "10~24인",
+            desc: "자유 토론 및 학습, 소규모 세미나(10인~24인 수용)가 가능한 다목적 학습 공간입니다."
+          },
+          {
+            name: "U-Square · Global & Culture / Healing",
+            room: "유학생 / 휴식",
+            list: [
+              "Global & Culture: 외국인 유학생 문서작성 및 출력(Global 1~10), 외국 도서 열람 및 토론 공간",
+              "Healing & Relax: 도서관 이용 중 편안하게 쉴 수 있는 휴식 공간"
+            ]
+          },
+          {
+            name: "도서관 소극장",
+            room: "605호",
+            desc: "미니플렉스 및 '책장 속 극장' 문화 프로그램을 운영하는 상영 공간입니다."
+          },
+          {
+            name: "학술정보운영팀 & 중앙도서관장실",
+            room: "602호 / 603호",
+            desc: "602호(학술정보운영팀): 자료구입, 우선정리도서 대출, 자료 기증, 학위논문 납본, 실험실습비 도서등록 / 603호: 중앙도서관장실"
+          }
+        ]
+      },
+      7: {
+        title: "7F · 7층 자료실 (사회과학)",
+        badge: "사회과학 분야 전문 장서",
+        facilities: [
+          {
+            name: "7층 자료실 (사회과학)",
+            room: "자료 열람",
+            desc: "정치, 경제, 경영, 법학, 교육학, 사회학 등 사회과학 분야의 단행본 및 학술 도서를 열람하고 대출할 수 있습니다."
+          }
+        ]
+      },
+      8: {
+        title: "8F · 8층 자료실 (언어 · 문학 · 역사)",
+        badge: "인문·어문학 자료 & 그룹스터디룸",
+        facilities: [
+          {
+            name: "8층 자료실 (언어·문학·역사)",
+            room: "자료 열람",
+            desc: "국어·외국어학, 국내외 문학 작품, 한국사 및 세계사 분야 도서를 소장하고 있습니다."
+          },
+          {
+            name: "브라우징룸 & 특수자료실",
+            room: "특화 공간",
+            desc: "신간 및 추천 도서를 가볍게 살펴볼 수 있는 브라우징룸과 귀중·특수 자료를 열람하는 특수자료실이 있습니다."
+          },
+          {
+            name: "8층 그룹스터디룸",
+            room: "그룹 학습",
+            desc: "자료실 내 소규모 그룹 학습 및 토론을 진행할 수 있는 공간입니다."
+          }
+        ]
+      },
+      9: {
+        title: "9F · 9층 자료실 (총류 · 자연 · 기술 · 예술)",
+        badge: "이공계·예술 자료 & 개인문고",
+        facilities: [
+          {
+            name: "9층 자료실 (총류·자연·기술·예술)",
+            room: "자료 열람",
+            desc: "백과사전 등 총류, 수학·물리·화학 등 자연과학, 공학·IT 등 기술과학, 미술·음악·체육 등 예술 분야 자료를 제공합니다."
+          },
+          {
+            name: "개인문고 & 휴게실",
+            room: "편의·특화",
+            desc: "기증된 귀중한 개인문고 컬렉션과 열람 중 잠시 쉬어갈 수 있는 휴게실이 마련되어 있습니다."
+          }
+        ]
+      },
+      10: {
+        title: "10F · 자유열람실",
+        badge: "시험기간 집중 학습 · 사물함 · 휴게실",
+        facilities: [
+          {
+            name: "10층 자유열람실",
+            room: "개인 학습",
+            desc: "개인 노트북이나 전공 서적을 지참하여 조용하고 쾌적한 분위기에서 장시간 집중 공부할 수 있는 열람실입니다."
+          },
+          {
+            name: "휴게실 & 사물함",
+            room: "편의 시설",
+            desc: "장시간 학습하는 학생들을 위한 사물함과 휴식을 취할 수 있는 휴게실이 함께 배치되어 있습니다."
+          }
+        ]
+      }
+    };
+
+    const recommendations = [
+      {
+        floor: "10F",
+        title: "10층 자유열람실",
+        desc: "시험기간이나 자격증 준비 시 조용히 오래 집중하고 싶을 때 추천합니다. (사물함·휴게실 완비)",
+        tags: ["focus"]
+      },
+      {
+        floor: "6F",
+        title: "U-Square Carral (1인 학습공간)",
+        desc: "독립된 1인 좌석에서 몰입도 높은 개인 학습을 원할 때 안성맞춤입니다.",
+        tags: ["focus"]
+      },
+      {
+        floor: "6F",
+        title: "U-Square 그룹스터디룸 (3~8인)",
+        desc: "팀 프로젝트 회의나 발표 준비를 위해 대화가 가능한 독립 공간이 필요할 때 추천합니다.",
+        tags: ["team"]
+      },
+      {
+        floor: "6F",
+        title: "Education & Seminar (10~24인)",
+        desc: "학회 스터디, 소규모 세미나, 다인원 자유 토론을 진행할 수 있는 넓은 공간입니다.",
+        tags: ["team"]
+      },
+      {
+        floor: "8F",
+        title: "8층 자료실 그룹스터디룸",
+        desc: "인문·문학·역사 관련 도서를 바로 찾아보며 조별 스터디를 하기에 좋습니다.",
+        tags: ["team"]
+      },
+      {
+        floor: "6F",
+        title: "Media Space (PC 1~37 / DV 1~22)",
+        desc: "레포트 문서 작성, 국회도서관 원문 열람, DVD/Blu-ray 감상까지 한 번에 해결할 수 있습니다.",
+        tags: ["pc"]
+      },
+      {
+        floor: "6F",
+        title: "Global & Culture (Global 1~10)",
+        desc: "외국인 유학생을 위한 문서작성·출력 PC와 외국 도서 열람 및 교류 공간입니다.",
+        tags: ["pc", "rest"]
+      },
+      {
+        floor: "6F",
+        title: "Healing & Relax / 도서관 소극장",
+        desc: "공부 중 휴식이 필요할 때 Healing & Relax 공간이나 605호 소극장(책장 속 극장)을 이용해 보세요.",
+        tags: ["rest"]
+      }
+    ];
+
+    function renderFloor(floorNum) {
+      const data = floorData[floorNum];
+      const panel = document.getElementById('floorPanel');
+      
+      const cardsHtml = data.facilities.map(item => `
+        <div class="facility-card">
+          <h4>
+            <span>${item.name}</span>
+            ${item.room ? `<span class="room-tag">${item.room}</span>` : ''}
+          </h4>
+          ${item.desc ? `<p>${item.desc}</p>` : ''}
+          ${item.list ? `<ul>${item.list.map(li => `<li>${li}</li>`).join('')}</ul>` : ''}
+        </div>
+      `).join('');
+
+      panel.innerHTML = `
+        <div class="floor-header">
+          <h3>${data.title}</h3>
+          <span class="floor-badge">${data.badge}</span>
+        </div>
+        <div class="facility-grid">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    document.getElementById('floorTabs').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('floor-tab')) return;
+      document.querySelectorAll('.floor-tab').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      renderFloor(e.target.dataset.floor);
+    });
+
+    function renderRecommendations(tag) {
+      const grid = document.getElementById('recommendGrid');
+      const filtered = tag === 'all' 
+        ? recommendations 
+        : recommendations.filter(item => item.tags.includes(tag));
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="rec-card">
+          <span class="rec-floor">${item.floor}</span>
+          <h4>${item.title}</h4>
+          <p>${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('filterBtns').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      e.target.classList.add('active');
+      renderRecommendations(e.target.dataset.tag);
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.classList.toggle('open');
+      });
+    });
+
+    renderFloor(6);
+    renderRecommendations('all');
+  </script>
+</body>
+</html>
